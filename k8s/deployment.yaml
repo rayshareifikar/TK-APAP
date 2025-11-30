@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vehiclerental-fe
+  labels:
+    app: vehiclerental-fe
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: vehiclerental-fe
+  template:
+    metadata:
+      labels:
+        app: vehiclerental-fe
+    spec:
+      containers:
+        - name: vehiclerental-fe
+          image: hafizmuh/vehiclerental-fe:REPLACE_ME_TAG
+          ports:
+            - containerPort: 80
+          env:
+            - name: VITE_API_URL
+              value: "http://2306208426-fe.hafizmuh.site/"   # ini penyesuaian penting
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
